@@ -1,0 +1,31 @@
+# Base system
+base
+linux
+linux-firmware
+mkinitcpio
+sudo
+
+# Networking and utilities
+networkmanager
+git
+vim
+nano
+less
+man-db
+man-pages
+bash-completion
+
+# GNOME desktop
+gnome
+gdm
+gnome-tweaks
+
+# Browser
+firefox
+
+# Audio and graphics
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+mesa
