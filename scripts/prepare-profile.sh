@@ -16,6 +16,10 @@ ln -sfn /usr/lib/systemd/system/NetworkManager.service \
 ln -sfn /usr/lib/systemd/system/switcheroo-control.service \
   "${SYSTEMD_DIR}/multi-user.target.wants/switcheroo-control.service"
 
+# Enable Bluetooth support.
+ln -sfn /usr/lib/systemd/system/bluetooth.service \
+  "${SYSTEMD_DIR}/multi-user.target.wants/bluetooth.service"
+
 # Use GDM as the system display manager.
 ln -sfn /usr/lib/systemd/system/gdm.service \
   "${SYSTEMD_DIR}/display-manager.service"
