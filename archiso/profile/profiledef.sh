@@ -5,7 +5,7 @@ iso_name="fastlinux"
 iso_label="FASTLINUX_$(date +%Y%m)"
 iso_publisher="FastLinux"
 iso_application="FastLinux Live Environment"
-iso_version="$(date +%Y.%m.%d)"
+iso_version="${FASTLINUX_BUILD_ID:-$(date +%Y.%m.%d)}"
 install_dir="fastlinux"
 
 buildmodes=('iso')
