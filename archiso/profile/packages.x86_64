@@ -16,6 +16,8 @@ less
 man-db
 man-pages
 bash-completion
+fastfetch
+switcheroo-control
 
 # GNOME desktop
 gnome
