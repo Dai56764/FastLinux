@@ -1,13 +1,13 @@
 # FastLinux
 
-A custom Arch Linux distribution powered by GNOME.
+A custom Arch Linux distribution based on Arch Linux, currently built with GNOME.
 
 FastLinux is an experimental x86_64 Linux distribution based on Arch Linux.
 
 ## Planned defaults
 
 - **Base:** Arch Linux
-- **Desktop:** GNOME
+- **Desktop:** GNOME (current build profile; KDE Plasma selection is planned)
 - **Display manager:** GDM
 - **Installer:** Calamares (planned; not yet integrated)
 - **Architecture:** x86_64
@@ -15,7 +15,7 @@ FastLinux is an experimental x86_64 Linux distribution based on Arch Linux.
 
 ## Status
 
-Early development. The profile now contains BIOS (Syslinux) and UEFI (systemd-boot) bootloader configurations, the required Archiso initramfs package, and automatic GDM/NetworkManager service setup. The ISO has not yet been built or boot-tested. Calamares is not included; see [the installer status](docs/CALAMARES_STATUS.md).
+Early development. The profile contains BIOS (Syslinux) and UEFI (systemd-boot) bootloader configurations, the required Archiso initramfs package, Fastfetch with a yellow lightning logo, and automatic GDM, NetworkManager and switcheroo-control service setup. After these changes, rebuild the ISO; the new image still needs UEFI/BIOS and live-session testing. Calamares is not included; see [the installer status](docs/CALAMARES_STATUS.md).
 
 ## Build locally
 
@@ -41,9 +41,10 @@ The build script prepares the live systemd service links and then runs `mkarchis
 
 1. Build the ISO on an Arch Linux host.
 2. Boot-test UEFI and BIOS modes in a virtual machine.
-3. Test the GNOME live session and networking.
-4. Integrate and validate Calamares with a FastLinux-specific configuration.
-5. Add project branding and release automation.
+3. Test the GNOME live session, Fastfetch branding, networking and hybrid-GPU menu.
+4. Add a supported KDE Plasma build/installer choice and validate both desktop variants.
+5. Integrate and validate Calamares with a FastLinux-specific configuration.
+6. Add release automation.
 
 ## Important
 
