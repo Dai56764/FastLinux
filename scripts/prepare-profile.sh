@@ -12,6 +12,10 @@ mkdir -p "${SYSTEMD_DIR}/multi-user.target.wants"
 ln -sfn /usr/lib/systemd/system/NetworkManager.service \
   "${SYSTEMD_DIR}/multi-user.target.wants/NetworkManager.service"
 
+# Enable switcheroo-control for hybrid-GPU application launching.
+ln -sfn /usr/lib/systemd/system/switcheroo-control.service \
+  "${SYSTEMD_DIR}/multi-user.target.wants/switcheroo-control.service"
+
 # Use GDM as the system display manager.
 ln -sfn /usr/lib/systemd/system/gdm.service \
   "${SYSTEMD_DIR}/display-manager.service"
@@ -20,4 +24,4 @@ ln -sfn /usr/lib/systemd/system/gdm.service \
 ln -sfn /usr/lib/systemd/system/graphical.target \
   "${SYSTEMD_DIR}/default.target"
 
-echo "Live profile prepared: NetworkManager and GDM enabled; graphical.target selected."
+echo "Live profile prepared: NetworkManager, switcheroo-control and GDM enabled; graphical.target selected."
