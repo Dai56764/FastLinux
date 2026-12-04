@@ -30,6 +30,13 @@ jobs:
           grep -qx 'mkinitcpio' archiso/profile/packages.x86_64
           grep -qx 'mkinitcpio-archiso' archiso/profile/packages.x86_64
           grep -qx 'syslinux' archiso/profile/packages.x86_64
+          grep -qx 'fastfetch' archiso/profile/packages.x86_64
+          grep -qx 'switcheroo-control' archiso/profile/packages.x86_64
+          test -s archiso/profile/airootfs/usr/share/fastfetch/fastlinux-logo.txt
+          test -s archiso/profile/airootfs/etc/skel/.config/fastfetch/config.jsonc
+          test -s archiso/profile/airootfs/root/.config/fastfetch/config.jsonc
+          test -s archiso/profile/airootfs/etc/skel/.bashrc
+          test -s archiso/profile/airootfs/root/.bashrc
           test -s archiso/profile/airootfs/etc/mkinitcpio.conf.d/archiso.conf
 
       - name: Check bootloader profile files
@@ -50,3 +57,5 @@ jobs:
           test "$(readlink "$SYSTEMD_DIR/default.target")" = "/usr/lib/systemd/system/graphical.target"
           test -L "$SYSTEMD_DIR/multi-user.target.wants/NetworkManager.service"
           test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/NetworkManager.service")" = "/usr/lib/systemd/system/NetworkManager.service"
+          test -L "$SYSTEMD_DIR/multi-user.target.wants/switcheroo-control.service"
+          test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/switcheroo-control.service")" = "/usr/lib/systemd/system/switcheroo-control.service"
