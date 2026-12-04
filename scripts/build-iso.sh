@@ -16,6 +16,9 @@ if ! command -v mkarchiso >/dev/null 2>&1; then
   exit 1
 fi
 
+# Generate the systemd enablement links required by the live image.
+bash "${ROOT_DIR}/scripts/prepare-profile.sh" "${PROFILE_DIR}"
+
 mkdir -p "${WORK_DIR}" "${OUT_DIR}"
 mkarchiso -v -w "${WORK_DIR}" -o "${OUT_DIR}" "${PROFILE_DIR}"
 
