@@ -15,7 +15,7 @@ FastLinux is an experimental x86_64 Linux distribution based on Arch Linux.
 
 ## Status
 
-Early development. The profile contains BIOS (Syslinux) and UEFI (systemd-boot) bootloader configurations, the required Archiso initramfs package, Fastfetch with a yellow lightning logo, and automatic GDM, NetworkManager and switcheroo-control service setup. After these changes, rebuild the ISO; the new image still needs UEFI/BIOS and live-session testing. Calamares is not included; see [the installer status](docs/CALAMARES_STATUS.md).
+Early development. The profile contains BIOS (Syslinux) and UEFI (systemd-boot) bootloader configurations, the required Archiso initramfs package, Fastfetch with a yellow lightning logo, and automatic GDM, NetworkManager and switcheroo-control service setup. Feral GameMode is included for on-demand game performance optimisations. After these changes, rebuild the ISO; the new image still needs UEFI/BIOS and live-session testing. Calamares is not included; see [the installer status](docs/CALAMARES_STATUS.md).
 
 ## Build locally
 
