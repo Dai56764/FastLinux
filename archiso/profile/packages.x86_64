@@ -3,6 +3,7 @@ base
 linux
 linux-firmware
 mkinitcpio
+mkinitcpio-archiso
 sudo
 
 # Networking and utilities
