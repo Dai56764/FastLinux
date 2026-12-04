@@ -15,6 +15,7 @@ jobs:
       - name: Validate shell syntax
         run: |
           bash -n scripts/build-iso.sh
+          bash -n scripts/prepare-profile.sh
           bash -n archiso/profile/profiledef.sh
 
       - name: Check required profile files and packages
@@ -25,3 +26,15 @@ jobs:
           grep -qx 'gnome' archiso/profile/packages.x86_64
           grep -qx 'gdm' archiso/profile/packages.x86_64
           grep -qx 'firefox' archiso/profile/packages.x86_64
+          grep -qx 'networkmanager' archiso/profile/packages.x86_64
+
+      - name: Prepare and validate live systemd services
+        run: |
+          bash scripts/prepare-profile.sh
+          SYSTEMD_DIR=archiso/profile/airootfs/etc/systemd/system
+          test -L "$SYSTEMD_DIR/display-manager.service"
+          test "$(readlink "$SYSTEMD_DIR/display-manager.service")" = "/usr/lib/systemd/system/gdm.service"
+          test -L "$SYSTEMD_DIR/default.target"
+          test "$(readlink "$SYSTEMD_DIR/default.target")" = "/usr/lib/systemd/system/graphical.target"
+          test -L "$SYSTEMD_DIR/multi-user.target.wants/NetworkManager.service"
+          test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/NetworkManager.service")" = "/usr/lib/systemd/system/NetworkManager.service"
