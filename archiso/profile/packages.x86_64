@@ -8,6 +8,9 @@ syslinux
 sudo
 
 # Networking and utilities
+bluez-utils
+bluez
+wpa_supplicant
 networkmanager
 git
 vim
