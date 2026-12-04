@@ -15,4 +15,6 @@ arch=('x86_64')
 pacman_conf="pacman.conf"
 airootfs_image_type="squashfs"
 
-file_permissions=()
+file_permissions=(
+  ["/etc/sudoers.d/fastlinux"]="0:0:0440"
+)
