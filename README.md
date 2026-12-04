@@ -15,7 +15,7 @@ FastLinux is an experimental x86_64 Linux distribution based on Arch Linux.
 
 ## Status
 
-Early development. The initial archiso profile is a starting point for building a live ISO. It has not yet been validated on physical hardware and is not a production installer.
+Early development. The archiso profile prepares GDM and NetworkManager systemd links automatically before an ISO build. The ISO itself has not yet been built or validated on physical hardware and is not a production installer.
 
 ## Build locally
 
@@ -28,18 +28,18 @@ cd FastLinux
 sudo bash scripts/build-iso.sh
 ```
 
-The generated ISO is placed in `out/`. Test it in a virtual machine before using it on real hardware.
+The build script prepares the live systemd service links and then runs `mkarchiso`. The generated ISO is placed in `out/`. Test it in a virtual machine before using it on real hardware.
 
 ## Project layout
 
 - `archiso/profile/`: archiso profile and live-system package list
-- `scripts/`: local build helper
+- `scripts/`: profile preparation and local build helpers
 - `.github/workflows/`: repository validation
 
 ## Roadmap
 
 1. Build and boot the GNOME live ISO.
-2. Configure and test the live session, networking, and GDM.
+2. Test the live session, networking, and GDM in a virtual machine.
 3. Integrate and test Calamares.
 4. Add project branding, documentation, and release automation.
 
