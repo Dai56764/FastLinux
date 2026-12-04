@@ -16,6 +16,9 @@ jobs:
         run: |
           bash -n scripts/build-iso.sh
           bash -n scripts/prepare-profile.sh
+          grep -q 'FASTLINUX_BUILD_ID' scripts/build-iso.sh
+          grep -q 'mkarchiso -v -r -w' scripts/build-iso.sh
+          grep -q 'FASTLINUX_BUILD_ID' archiso/profile/profiledef.sh
           bash -n archiso/profile/profiledef.sh
 
       - name: Check required profile files and packages
