@@ -1,0 +1,11 @@
+NAME="FastLinux"
+PRETTY_NAME="FastLinux"
+ID=fastlinux
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;255;204;0"
+HOME_URL="https://github.com/Dai56764/FastLinux"
+DOCUMENTATION_URL="https://github.com/Dai56764/FastLinux"
+SUPPORT_URL="https://github.com/Dai56764/FastLinux/issues"
+BUG_REPORT_URL="https://github.com/Dai56764/FastLinux/issues"
+LOGO=fastlinux
