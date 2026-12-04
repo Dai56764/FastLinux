@@ -1,0 +1,27 @@
+name: Validate FastLinux profile
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate shell syntax
+        run: |
+          bash -n scripts/build-iso.sh
+          bash -n archiso/profile/profiledef.sh
+
+      - name: Check required profile files and packages
+        run: |
+          test -s archiso/profile/profiledef.sh
+          test -s archiso/profile/packages.x86_64
+          test -s archiso/profile/pacman.conf
+          grep -qx 'gnome' archiso/profile/packages.x86_64
+          grep -qx 'gdm' archiso/profile/packages.x86_64
+          grep -qx 'firefox' archiso/profile/packages.x86_64
