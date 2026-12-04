@@ -29,6 +29,8 @@ jobs:
           grep -qx 'networkmanager' archiso/profile/packages.x86_64
           grep -qx 'mkinitcpio' archiso/profile/packages.x86_64
           grep -qx 'mkinitcpio-archiso' archiso/profile/packages.x86_64
+          grep -qx 'syslinux' archiso/profile/packages.x86_64
+          test -s archiso/profile/airootfs/etc/mkinitcpio.conf.d/archiso.conf
 
       - name: Check bootloader profile files
         run: |
