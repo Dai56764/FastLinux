@@ -27,6 +27,16 @@ jobs:
           grep -qx 'gdm' archiso/profile/packages.x86_64
           grep -qx 'firefox' archiso/profile/packages.x86_64
           grep -qx 'networkmanager' archiso/profile/packages.x86_64
+          grep -qx 'mkinitcpio' archiso/profile/packages.x86_64
+          grep -qx 'mkinitcpio-archiso' archiso/profile/packages.x86_64
+
+      - name: Check bootloader profile files
+        run: |
+          test -s archiso/profile/efiboot/loader/loader.conf
+          test -s archiso/profile/efiboot/loader/entries/01-fastlinux.conf
+          test -s archiso/profile/syslinux/syslinux.cfg
+          grep -q "uefi.systemd-boot" archiso/profile/profiledef.sh
+          grep -q "bios.syslinux" archiso/profile/profiledef.sh
 
       - name: Prepare and validate live systemd services
         run: |
