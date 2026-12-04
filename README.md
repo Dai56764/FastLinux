@@ -28,7 +28,7 @@ cd FastLinux
 sudo bash scripts/build-iso.sh
 ```
 
-The build script prepares the live systemd service links and then runs `mkarchiso`. The generated ISO is placed in `out/`. Test it in a disposable virtual machine before considering any real-hardware use.
+The build script prepares the live systemd service links and then runs `mkarchiso`. The generated ISO is placed in `out/`. Each build receives a unique UTC timestamp in its filename, so previous ISO images are preserved. The temporary build directory is removed after a successful build. Test it in a disposable virtual machine before considering any real-hardware use.
 
 ## Project layout
 
