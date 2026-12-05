@@ -17,11 +17,11 @@ jobs:
           bash -n scripts/build-iso.sh
           bash -n scripts/prepare-profile.sh
           bash -n packages/calamares/PKGBUILD
-          grep -q '^pkgver=3.4.2
+          bash -n archiso/profile/profiledef.sh
+          grep -q '^pkgver=3.4.2$' packages/calamares/PKGBUILD
           grep -q 'FASTLINUX_BUILD_ID' scripts/build-iso.sh
           grep -q 'mkarchiso -v -r -w' scripts/build-iso.sh
           grep -q 'FASTLINUX_BUILD_ID' archiso/profile/profiledef.sh
-          bash -n archiso/profile/profiledef.sh
 
       - name: Check required profile files and packages
         run: |
@@ -32,6 +32,9 @@ jobs:
           grep -qx 'gdm' archiso/profile/packages.x86_64
           grep -qx 'firefox' archiso/profile/packages.x86_64
           grep -qx 'networkmanager' archiso/profile/packages.x86_64
+          grep -qx 'wpa_supplicant' archiso/profile/packages.x86_64
+          grep -qx 'bluez' archiso/profile/packages.x86_64
+          grep -qx 'bluez-utils' archiso/profile/packages.x86_64
           grep -qx 'mkinitcpio' archiso/profile/packages.x86_64
           grep -qx 'mkinitcpio-archiso' archiso/profile/packages.x86_64
           grep -qx 'syslinux' archiso/profile/packages.x86_64
@@ -44,6 +47,7 @@ jobs:
           test -s archiso/profile/airootfs/etc/skel/.bashrc
           test -s archiso/profile/airootfs/root/.bashrc
           test -s archiso/profile/airootfs/etc/mkinitcpio.conf.d/archiso.conf
+          test -s archiso/profile/airootfs/etc/os-release
 
       - name: Check bootloader profile files
         run: |
@@ -65,51 +69,5 @@ jobs:
           test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/NetworkManager.service")" = "/usr/lib/systemd/system/NetworkManager.service"
           test -L "$SYSTEMD_DIR/multi-user.target.wants/switcheroo-control.service"
           test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/switcheroo-control.service")" = "/usr/lib/systemd/system/switcheroo-control.service"
- packages/calamares/PKGBUILD
-          grep -q 'FASTLINUX_BUILD_ID' scripts/build-iso.sh
-          grep -q 'mkarchiso -v -r -w' scripts/build-iso.sh
-          grep -q 'FASTLINUX_BUILD_ID' archiso/profile/profiledef.sh
-          bash -n archiso/profile/profiledef.sh
-
-      - name: Check required profile files and packages
-        run: |
-          test -s archiso/profile/profiledef.sh
-          test -s archiso/profile/packages.x86_64
-          test -s archiso/profile/pacman.conf
-          grep -qx 'gnome' archiso/profile/packages.x86_64
-          grep -qx 'gdm' archiso/profile/packages.x86_64
-          grep -qx 'firefox' archiso/profile/packages.x86_64
-          grep -qx 'networkmanager' archiso/profile/packages.x86_64
-          grep -qx 'mkinitcpio' archiso/profile/packages.x86_64
-          grep -qx 'mkinitcpio-archiso' archiso/profile/packages.x86_64
-          grep -qx 'syslinux' archiso/profile/packages.x86_64
-          grep -qx 'fastfetch' archiso/profile/packages.x86_64
-          grep -qx 'switcheroo-control' archiso/profile/packages.x86_64
-          grep -qx 'gamemode' archiso/profile/packages.x86_64
-          test -s archiso/profile/airootfs/usr/share/fastfetch/fastlinux-logo.txt
-          test -s archiso/profile/airootfs/etc/skel/.config/fastfetch/config.jsonc
-          test -s archiso/profile/airootfs/root/.config/fastfetch/config.jsonc
-          test -s archiso/profile/airootfs/etc/skel/.bashrc
-          test -s archiso/profile/airootfs/root/.bashrc
-          test -s archiso/profile/airootfs/etc/mkinitcpio.conf.d/archiso.conf
-
-      - name: Check bootloader profile files
-        run: |
-          test -s archiso/profile/efiboot/loader/loader.conf
-          test -s archiso/profile/efiboot/loader/entries/01-fastlinux.conf
-          test -s archiso/profile/syslinux/syslinux.cfg
-          grep -q "uefi.systemd-boot" archiso/profile/profiledef.sh
-          grep -q "bios.syslinux" archiso/profile/profiledef.sh
-
-      - name: Prepare and validate live systemd services
-        run: |
-          bash scripts/prepare-profile.sh
-          SYSTEMD_DIR=archiso/profile/airootfs/etc/systemd/system
-          test -L "$SYSTEMD_DIR/display-manager.service"
-          test "$(readlink "$SYSTEMD_DIR/display-manager.service")" = "/usr/lib/systemd/system/gdm.service"
-          test -L "$SYSTEMD_DIR/default.target"
-          test "$(readlink "$SYSTEMD_DIR/default.target")" = "/usr/lib/systemd/system/graphical.target"
-          test -L "$SYSTEMD_DIR/multi-user.target.wants/NetworkManager.service"
-          test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/NetworkManager.service")" = "/usr/lib/systemd/system/NetworkManager.service"
-          test -L "$SYSTEMD_DIR/multi-user.target.wants/switcheroo-control.service"
-          test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/switcheroo-control.service")" = "/usr/lib/systemd/system/switcheroo-control.service"
+          test -L "$SYSTEMD_DIR/multi-user.target.wants/bluetooth.service"
+          test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/bluetooth.service")" = "/usr/lib/systemd/system/bluetooth.service"
