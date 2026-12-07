@@ -30,6 +30,7 @@ gnome-tweaks
 
 # Installer
 calamares
+squashfs-tools
 
 # Browser
 firefox
