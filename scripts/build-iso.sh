@@ -36,8 +36,11 @@ PACMAN_CONF="${WORK_ROOT}/pacman-${BUILD_ID}.conf"
 mkdir -p "$WORK_ROOT" "$OUT_DIR" "$REPO_DIR"
 trap 'rm -f "$PACMAN_CONF"' EXIT
 
-# Refresh the local FastLinux repository from the locally built package.
-repo-add "${REPO_DIR}/fastlinux.db.tar.gz" "$CALAMARES_PACKAGE"
+# Put the package beside the repository database so Pacman can retrieve it.
+install -m 0644 "$CALAMARES_PACKAGE" "${REPO_DIR}/"
+
+# Refresh the local FastLinux repository from the package stored in repo/.
+repo-add "${REPO_DIR}/fastlinux.db.tar.gz" "${REPO_DIR}/$(basename "$CALAMARES_PACKAGE")"
 
 # Preserve the profile's official Arch repositories and add FastLinux locally.
 cp "${PROFILE_DIR}/pacman.conf" "$PACMAN_CONF"
