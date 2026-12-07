@@ -48,7 +48,12 @@ jobs:
           test -s archiso/profile/airootfs/etc/skel/.bashrc
           test -s archiso/profile/airootfs/root/.bashrc
           test -s archiso/profile/airootfs/etc/mkinitcpio.conf.d/archiso.conf
+          ! grep -q 'archiso_pxe_' archiso/profile/airootfs/etc/mkinitcpio.conf.d/archiso.conf
           test -s archiso/profile/airootfs/etc/os-release
+          test -s archiso/profile/airootfs/etc/calamares/settings.conf
+          test -s archiso/profile/airootfs/usr/share/applications/fastlinux-installer.desktop
+          test -s archiso/profile/airootfs/etc/dconf/profile/user
+          test -s archiso/profile/airootfs/etc/dconf/db/local.d/00-fastlinux
 
       - name: Check bootloader profile files
         run: |
@@ -72,3 +77,5 @@ jobs:
           test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/switcheroo-control.service")" = "/usr/lib/systemd/system/switcheroo-control.service"
           test -L "$SYSTEMD_DIR/multi-user.target.wants/bluetooth.service"
           test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/bluetooth.service")" = "/usr/lib/systemd/system/bluetooth.service"
+          test -L "$SYSTEMD_DIR/multi-user.target.wants/fastlinux-dconf.service"
+          test "$(readlink "$SYSTEMD_DIR/multi-user.target.wants/fastlinux-dconf.service")" = "/usr/lib/systemd/system/fastlinux-dconf.service"
