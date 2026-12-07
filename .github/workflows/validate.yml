@@ -51,6 +51,9 @@ jobs:
           ! grep -q 'archiso_pxe_' archiso/profile/airootfs/etc/mkinitcpio.conf.d/archiso.conf
           test -s archiso/profile/airootfs/etc/os-release
           test -s archiso/profile/airootfs/etc/calamares/settings.conf
+          test -s archiso/profile/airootfs/etc/calamares/modules/unpackfs.conf
+          grep -Fq '/run/archiso/bootmnt/fastlinux/x86_64/airootfs.sfs' archiso/profile/airootfs/etc/calamares/modules/unpackfs.conf
+          grep -Fq 'sourcefs: squashfs' archiso/profile/airootfs/etc/calamares/modules/unpackfs.conf
           test -s archiso/profile/airootfs/usr/share/applications/fastlinux-installer.desktop
           test -s archiso/profile/airootfs/etc/dconf/profile/user
           test -s archiso/profile/airootfs/etc/dconf/db/local.d/00-fastlinux
