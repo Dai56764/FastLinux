@@ -20,6 +20,10 @@ ln -sfn /usr/lib/systemd/system/switcheroo-control.service \
 ln -sfn /usr/lib/systemd/system/bluetooth.service \
   "${SYSTEMD_DIR}/multi-user.target.wants/bluetooth.service"
 
+# Compile system-wide GNOME favorites before GDM starts.
+ln -sfn /usr/lib/systemd/system/fastlinux-dconf.service \
+  "${SYSTEMD_DIR}/multi-user.target.wants/fastlinux-dconf.service"
+
 # Use GDM as the system display manager.
 ln -sfn /usr/lib/systemd/system/gdm.service \
   "${SYSTEMD_DIR}/display-manager.service"
