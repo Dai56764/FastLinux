@@ -42,6 +42,7 @@ jobs:
           grep -qx 'switcheroo-control' archiso/profile/packages.x86_64
           grep -qx 'gamemode' archiso/profile/packages.x86_64
           grep -qx 'calamares' archiso/profile/packages.x86_64
+          grep -qx 'squashfs-tools' archiso/profile/packages.x86_64
           test -s archiso/profile/airootfs/usr/share/fastfetch/fastlinux-logo.txt
           test -s archiso/profile/airootfs/etc/skel/.config/fastfetch/config.jsonc
           test -s archiso/profile/airootfs/root/.config/fastfetch/config.jsonc
