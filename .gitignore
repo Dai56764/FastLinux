@@ -2,3 +2,16 @@
 /archiso/profile/airootfs/etc/systemd/system/default.target
 /archiso/profile/airootfs/etc/systemd/system/display-manager.service
 /archiso/profile/airootfs/etc/systemd/system/multi-user.target.wants/NetworkManager.service
+/archiso/profile/airootfs/etc/systemd/system/multi-user.target.wants/bluetooth.service
+/archiso/profile/airootfs/etc/systemd/system/multi-user.target.wants/switcheroo-control.service
+
+# FastLinux build output and local package repository
+/out/
+/work/
+/repo/
+
+# Locally built Calamares package artifacts
+/packages/calamares/src/
+/packages/calamares/pkg/
+/packages/calamares/*.pkg.tar.zst
+/packages/calamares/calamares-3.4.2.tar.gz
