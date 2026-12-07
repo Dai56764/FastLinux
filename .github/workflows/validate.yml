@@ -20,7 +20,7 @@ jobs:
           bash -n archiso/profile/profiledef.sh
           grep -q '^pkgver=3.4.2$' packages/calamares/PKGBUILD
           grep -q 'FASTLINUX_BUILD_ID' scripts/build-iso.sh
-          grep -q 'mkarchiso -v -r -w' scripts/build-iso.sh
+          grep -q 'mkarchiso -v -r -C .* -w' scripts/build-iso.sh
           grep -q 'FASTLINUX_BUILD_ID' archiso/profile/profiledef.sh
 
       - name: Check required profile files and packages
@@ -41,6 +41,7 @@ jobs:
           grep -qx 'fastfetch' archiso/profile/packages.x86_64
           grep -qx 'switcheroo-control' archiso/profile/packages.x86_64
           grep -qx 'gamemode' archiso/profile/packages.x86_64
+          grep -qx 'calamares' archiso/profile/packages.x86_64
           test -s archiso/profile/airootfs/usr/share/fastfetch/fastlinux-logo.txt
           test -s archiso/profile/airootfs/etc/skel/.config/fastfetch/config.jsonc
           test -s archiso/profile/airootfs/root/.config/fastfetch/config.jsonc
