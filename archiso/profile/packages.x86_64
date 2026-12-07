@@ -28,6 +28,9 @@ gnome
 gdm
 gnome-tweaks
 
+# Installer
+calamares
+
 # Browser
 firefox
 
