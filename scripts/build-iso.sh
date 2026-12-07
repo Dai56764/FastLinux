@@ -61,4 +61,4 @@ echo "Using local repository: ${REPO_DIR}"
 mkarchiso -v -r -C "$PACMAN_CONF" -w "$WORK_DIR" -o "$OUT_DIR" "$PROFILE_DIR"
 
 echo "Build finished. Available ISO images:"
-find "$OUT_DIR" -maxdepth 1 -type f -name '*.iso' -printf '%f\\n' | sort
+find "$OUT_DIR" -maxdepth 1 -type f -name '*.iso' -printf '%f\n' | sort
