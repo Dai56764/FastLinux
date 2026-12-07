@@ -15,3 +15,4 @@
 /packages/calamares/pkg/
 /packages/calamares/*.pkg.tar.zst
 /packages/calamares/calamares-3.4.2.tar.gz
+/archiso/profile/airootfs/etc/systemd/system/multi-user.target.wants/fastlinux-dconf.service
