@@ -29,6 +29,10 @@ gnome
 gdm
 gnome-tweaks
 
+# Bootloader
+grub
+efibootmgr
+
 # Installer
 calamares
 squashfs-tools
